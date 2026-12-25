@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Basic Virtualized Feed</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 24px auto; }
+    /* Fixed-height scroll box (the viewport for virtualization) */
+    #list { height: 240px; overflow-y: auto; border: 1px solid #999; position: relative; }
+    /* Stretches the scrollbar to match all loaded rows */
+    #spacer { position: relative; }
+    /* Holds only the currently visible rows */
+    #rows { position: absolute; top: 0; left: 0; right: 0; }
+    .row { height: 30px; line-height: 30px; padding: 0 8px; border-bottom: 1px solid #eee; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <button id="more">Load More</button>
+  <div id="list">
+    <div id="spacer">
+      <div id="rows"></div>
+    </div>
+  </div>
+  <p id="status"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>
